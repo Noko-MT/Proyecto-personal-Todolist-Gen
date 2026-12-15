@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101016">
+  <title>Organizador de tareas · Mi agenda</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Cabecera -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i class="pad"></i></span>Organizador de tareas</div>
+      <time id="today" class="today"></time>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Agenda y temporizador -->
+    <div class="overview">
+      <section class="cover" aria-labelledby="page-title">
+        <canvas id="skyline" width="720" height="170" aria-hidden="true"></canvas>
+        <div class="cover-copy">
+          <h1 id="page-title">Mi agenda</h1>
+          <p id="summary"></p>
+          <button class="primary" id="new-task" type="button"><span aria-hidden="true">＋</span> Nueva tarea</button>
+        </div>
+      </section>
+      <section class="timer-panel" aria-labelledby="timer-title">
+        <div class="timer-heading">
+          <h2 id="timer-title"><i class="timer-icon" aria-hidden="true"></i>Pomodoro</h2>
+          <select id="timer-mode" aria-label="Tramo del Pomodoro">
+            <option value="focus">Enfoque</option>
+            <option value="break">Descanso</option>
+          </select>
+        </div>
+        <div class="timer-controls">
+          <span id="timer-clock" role="timer" aria-live="off" aria-label="Tiempo restante">25:00</span>
+          <button type="button" id="timer-toggle"><i aria-hidden="true"></i><span>Iniciar</span></button>
+          <button type="button" id="timer-reset" class="icon-button" aria-label="Reiniciar el temporizador" title="Reiniciar el temporizador">↺</button>
+        </div>
+        <label class="timer-task-label" for="timer-task">Tarea de la sesión</label>
+        <select id="timer-task"><option value="">Sin tarea asignada</option></select>
+      </section>
+    </div>
+
+    <!-- Tablero de tareas -->
+    <section class="board-section" aria-labelledby="board-title">
+      <div class="board-toolbar">
+        <h2 id="board-title"><i class="board-icon" aria-hidden="true"></i>Tablero de tareas</h2>
+        <label class="filter-control">
+          <span class="filter-icon" aria-hidden="true"></span>
+          <span class="sr-only">Filtrar tablero por estado</span>
+          <select id="board-filter">
+            <option value="all">Todos los estados</option>
+            <option value="pending">Pendientes</option>
+            <option value="active">En curso</option>
+            <option value="done">Completadas</option>
+          </select>
+        </label>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+  </main>
+
+  <!-- Editor de tarjetas -->
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form">
+      <div class="dialog-heading">
+        <h2 id="dialog-title">Nueva tarea</h2>
+        <button type="button" class="icon-button close" aria-label="Cerrar formulario">×</button>
+      </div>
+      <label class="field">Título de la tarea
+        <input name="name" id="task-name" maxlength="240" required autocomplete="off" placeholder="¿Qué necesitas hacer?">
+      </label>
+      <label class="field">Descripción <span class="optional">(opcional)</span>
+        <textarea name="description" maxlength="2000" rows="3" placeholder="Añade detalles de la tarea"></textarea>
+      </label>
+      <div class="field-pair">
+        <label class="field">Estado
+          <select name="status"><option value="pending">Pendiente</option><option value="active">En curso</option><option value="done">Completada</option></select>
+        </label>
+        <label class="field">Prioridad
+          <select name="priority"><option value="none">Sin prioridad</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Baja</option></select>
+        </label>
+      </div>
+      <div class="field-pair">
+        <label class="field">Fecha de entrega <span class="optional">(opcional)</span>
+          <input name="due" type="date" max="9999-12-31">
+        </label>
+        <label class="field">Responsable <span class="optional">(opcional)</span>
+          <input name="assignee" maxlength="80" autocomplete="off" placeholder="Nombre de la persona">
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="remove" id="delete-task" hidden>Eliminar</button>
+        <button type="button" class="secondary" id="cancel">Cancelar</button>
+        <button type="submit" class="primary" id="save-task">Crear tarea</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="notice" class="notice" hidden>
+    <span id="notice-text"></span>
+    <button type="button" id="undo" hidden>Deshacer</button>
+    <button type="button" class="icon-button" id="dismiss" aria-label="Cerrar aviso">×</button>
+  </div>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>
