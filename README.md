@@ -2,8 +2,9 @@
 
 Una agenda sencilla para organizar tus tareas, con un cronómetro Pomodoro y una estética inspirada en los videojuegos retro.
 
-Abre [index.html](./index.html) en tu navegador para empezar.
+##
+Nicolas David Peñuela Arango
 
 ## Deploy
 
-_Pega aquí el enlace al proyecto publicado._
+https://noko-mt.github.io/Proyecto-personal-Todolist-Gen/
